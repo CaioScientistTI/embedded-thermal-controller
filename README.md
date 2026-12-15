@@ -29,3 +29,14 @@ make test
 - Histerese (liga/desliga) como modo alternativo e comparação de consumo
 - Ruído de sensor e filtro de média móvel na leitura
 - Portar a lógica para um microcontrolador (ex.: ESP32/STM32) com PWM real
+
+## Resultado verificável
+A simulação parte de 25 °C e converge para o setpoint de 60 °C
+(≈ 60,04 °C ao final), sem ultrapassar o corte de segurança.
+`make test` valida a convergência da malha com `assert`.
+
+## O que aprendi
+- Anti-windup importa: sem ele, o integrador satura durante a subida
+  e a temperatura passa do ponto.
+- Código em estilo firmware (sem alocação dinâmica, estado em struct)
+  é mais fácil de auditar e de portar para microcontrolador.
